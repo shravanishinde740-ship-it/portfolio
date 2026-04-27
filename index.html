@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shravani Shinde</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to right, #6a11cb, #2575fc);
+        color: white;
+        text-align: center;
+    }
+
+    header {
+        padding: 20px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .profile img {
+        width: 120px;
+        border-radius: 50%;
+        border: 3px solid white;
+    }
+
+    .typing {
+        font-size: 20px;
+        margin-top: 10px;
+        height: 25px;
+    }
+
+    .section {
+        background: white;
+        color: black;
+        margin: 20px;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .skill {
+        text-align: left;
+        margin: 10px 0;
+    }
+
+    .bar {
+        height: 10px;
+        background: #ddd;
+        border-radius: 5px;
+    }
+
+    .progress {
+        height: 10px;
+        background: #2575fc;
+        border-radius: 5px;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        background: #2575fc;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #1a5ed8;
+    }
+
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+    }
+
+    .modal-content {
+        background: white;
+        color: black;
+        padding: 20px;
+        margin: 15% auto;
+        width: 300px;
+        border-radius: 10px;
+    }
+
+    .close {
+        float: right;
+        cursor: pointer;
+        font-size: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>Shravani Shinde</header>
+
+<div class="profile">
+    <img src="https://via.placeholder.com/120">
+    <h2></h2>
+    <div class="typing" id="typing"></div>
+</div>
+
+<div class="section">
+    <h3>Skills</h3>
+
+    <div class="skill">HTML
+        <div class="bar"><div class="progress" style="width:90%"></div></div>
+    </div>
+
+    <div class="skill">CSS
+        <div class="bar"><div class="progress" style="width:80%"></div></div>
+    </div>
+
+    <div class="skill">JavaScript
+        <div class="bar"><div class="progress" style="width:70%"></div></div>
+    </div>
+</div>
+
+<div class="section">
+    <h3>About Me</h3>
+    <p>I love building creative web projects and learning new technologies.</p>
+</div>
+
+<button onclick="openModal()">Contact Me</button>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3>Contact</h3>
+        <p>Email: your@email.com</p>
+    </div>
+</div>
+
+<script>
+    // Typing Effect
+    const text = ["Web Developer", "Java Learner", "Creative Thinker"];
+    let i = 0, j = 0;
+    let current = "";
+    let isDeleting = false;
+
+    function type() {
+        if (i < text.length) {
+            if (!isDeleting && j <= text[i].length) {
+                current = text[i].substring(0, j++);
+            } else if (isDeleting && j >= 0) {
+                current = text[i].substring(0, j--);
+            }
+
+            document.getElementById("typing").innerHTML = current;
+
+            if (j == text[i].length) isDeleting = true;
+            if (j == 0) {
+                isDeleting = false;
+                i = (i + 1) % text.length;
+            }
+        }
+        setTimeout(type, 100);
+    }
+
+    type();
+
+    // Modal
+    function openModal() {
+        document.getElementById("modal").style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById("modal").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
